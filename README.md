@@ -6,11 +6,16 @@
 </p>
 
 <p align="left">
-  <img src="https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/Data_Science-RFM_%2F_Pareto_%2F_Apriori-0284C7?style=flat-square" alt="Data Science" />
-  <img src="https://img.shields.io/badge/Tests-Pytest_Passing-success?style=flat-square&logo=pytest&logoColor=white" alt="Pytest" />
-  <img src="https://img.shields.io/badge/Domain-Retail_%2F_PyME_FinTech-059669?style=flat-square" alt="Domain" />
-  <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT" />
+  <a href="https://github.com/iamhuitron"><img src="https://img.shields.io/badge/AUTHOR-@iamhuitron-1D1A16?style=for-the-badge&logo=github&logoColor=D4B87A&labelColor=141210" alt="Author" /></a>
+  <a href="https://github.com/Xaol-Studio"><img src="https://img.shields.io/badge/STUDIO-@Xaol--Studio-B89758?style=for-the-badge&logo=github&logoColor=FAF8F5&labelColor=141210" alt="Studio" /></a>
+</p>
+
+<p align="left">
+  <img src="https://img.shields.io/badge/Python-3.10_%7C_3.11_%7C_3.12-1D1A16?style=flat-square&logo=python&logoColor=D4B87A&labelColor=141210" alt="Python" />
+  <img src="https://img.shields.io/badge/Data_Science-RFM_%2F_Pareto_%2F_Apriori-1D1A16?style=flat-square&labelColor=141210&logoColor=D4B87A" alt="Data Science" />
+  <img src="https://img.shields.io/badge/Tests-Pytest_Passing-1B3B2B?style=flat-square&logo=pytest&logoColor=D4B87A&labelColor=141210" alt="Pytest" />
+  <img src="https://img.shields.io/badge/Domain-Retail_%2F_PyME_FinTech-1D1A16?style=flat-square&labelColor=141210&logoColor=D4B87A" alt="Domain" />
+  <img src="https://img.shields.io/badge/License-MIT-1D1A16?style=flat-square&labelColor=141210&logoColor=D4B87A" alt="MIT" />
 </p>
 
 ---
@@ -28,36 +33,17 @@ In Mexico, traditional small and medium enterprises (PyMEs, auto-part refacciona
 
 ## 🏗️ Analytics Architecture & Modules
 
-```
-┌────────────────────────────────────────────────────────┐
-│               POS Sales & Transaction Logs             │
-│        (Tickets, SKUs, Customer IDs, Quantities)       │
-└───────────────────────────┬────────────────────────────┘
-                            │
-               Data Normalization & Cleaning
-                            │
-┌───────────────────────────▼────────────────────────────┐
-│                  Core Analytics Engine                 │
-│                                                        │
-│  ├── 1. RFM Customer Segmentation                      │
-│  │      Quintile scoring & Cohort identification       │
-│  │                                                     │
-│  ├── 2. ABC Inventory Pareto Classification            │
-│  │      80/20 Revenue concentration curve              │
-│  │                                                     │
-│  ├── 3. Market Basket Association Mining               │
-│  │      Support, Confidence & Lift calculation         │
-│  │                                                     │
-│  └── 4. Stock-out Risk & Reorder Point (ROP)           │
-│         Daily sales velocity & Days of Inventory (DOI) │
-└───────────────────────────┬────────────────────────────┘
-                            │
-┌───────────────────────────▼────────────────────────────┐
-│           Actionable Decision Dashboards & CLI         │
-│  ├── Procurement purchase orders                       │
-│  ├── Automated cross-sell bundle recommendations       │
-│  └── Retention campaigns for 'At Risk' clients         │
-└────────────────────────────────────────────────────────┘
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#141210', 'primaryTextColor': '#FAF8F5', 'primaryBorderColor': '#B89758', 'lineColor': '#B89758', 'secondaryColor': '#1D1A16', 'tertiaryColor': '#0D0C0A', 'mainBkg': '#141210', 'nodeBorder': '#B89758', 'clusterBkg': '#0D0C0A', 'clusterBorder': '#262420', 'titleColor': '#D4B87A', 'edgeLabelBackground': '#141210', 'fontFamily': 'JetBrains Mono, Plus Jakarta Sans, sans-serif' }}}%%
+flowchart TD
+    A["POS Sales & Transaction Logs<br/>(Tickets, SKUs, Customer IDs, Quantities)"] -->|Data Normalization & Cleaning| B["Core Statistical & Data Science Engine"]
+    subgraph Engine["Deterministic Retail Models"]
+        B --> M1["1. RFM Customer Segmentation<br/>Quintile Scoring & Cohort Tagging"]
+        B --> M2["2. ABC Inventory Pareto<br/>80/20 Revenue Concentration Curve"]
+        B --> M3["3. Market Basket Association<br/>Support, Confidence & Lift (>1.0x)"]
+        B --> M4["4. Reorder Point (ROP) & DOI<br/>Daily Sales Velocity & Stock-Out Risk"]
+    end
+    M1 & M2 & M3 & M4 --> C["Actionable Decision CLI & JSON Output<br/>(Purchase Orders · Cross-Sell Bundles · Retention Alerts)"]
 ```
 
 ---
