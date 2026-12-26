@@ -41,8 +41,8 @@ class ABCAnalyzer:
             pct = (item["revenue"] / total_revenue) * 100.0
             cum_pct += pct
 
-            # Categorize based on standard Pareto thresholds
-            if cum_pct <= 80.0:
+            # Categorize based on standard Pareto thresholds (top SKU is always A)
+            if not classifications or cum_pct <= 80.0:
                 cat = "A"
             elif cum_pct <= 95.0:
                 cat = "B"

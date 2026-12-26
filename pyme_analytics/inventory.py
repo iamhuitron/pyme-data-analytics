@@ -2,6 +2,7 @@
 Inventory Optimization and Stock-out Forecasting Engine.
 """
 
+from datetime import datetime
 from typing import List, Dict, Any
 from .models import TransactionRecord
 
@@ -23,14 +24,22 @@ class InventoryOptimizer:
         # Calculate sales per SKU
         sku_sales: Dict[str, float] = {}
         sku_names: Dict[str, str] = {}
-        dates = set()
+        raw_dates = set()
+        parsed_dates = []
 
         for t in transactions:
             sku_sales[t.sku] = sku_sales.get(t.sku, 0.0) + t.cantidad
             sku_names[t.sku] = t.descripcion
-            dates.add(t.fecha)
+            raw_dates.add(t.fecha)
+            try:
+                parsed_dates.append(datetime.strptime(t.fecha, "%Y-%m-%d").date())
+            except ValueError:
+                pass
 
-        num_days = max(len(dates), 1)
+        if len(parsed_dates) == len(transactions) and parsed_dates:
+            num_days = max((max(parsed_dates) - min(parsed_dates)).days + 1, 1)
+        else:
+            num_days = max(len(raw_dates), 1)
 
         recommendations = []
         for sku, total_qty in sku_sales.items():
