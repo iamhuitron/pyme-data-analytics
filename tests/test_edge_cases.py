@@ -48,6 +48,10 @@ def test_abc_returns_empty_on_zero_revenue_and_classifies_thresholds():
     items = ABCAnalyzer.classify_inventory(txs)
     assert [(i.sku, i.categoria_abc) for i in items] == [("S1", "A"), ("S2", "B"), ("S3", "C")]
 
+    dominant = [_tx(sku="TOP", cantidad=1, precio=90.0), _tx(sku="TAIL", cantidad=1, precio=10.0)]
+    dom_items = ABCAnalyzer.classify_inventory(dominant)
+    assert [(i.sku, i.categoria_abc) for i in dom_items] == [("TOP", "A"), ("TAIL", "C")]
+
 
 def test_market_basket_single_item_baskets_produce_no_rules():
     txs = [
@@ -64,3 +68,13 @@ def test_inventory_handles_zero_demand_and_missing_stock_entry():
     assert results["ZERO"]["dias_inventario_doi"] == 999.0
     assert results["MISSING"]["stock_actual"] == 0.0
     assert results["MISSING"]["estado_alerta"] == "CRÍTICO (Riesgo de Desabasto)"
+
+
+def test_inventory_velocity_uses_calendar_span_not_active_days():
+    txs = [
+        _tx(ticket_id="T1", fecha="2026-03-01", sku="SKU-X", cantidad=10.0),
+        _tx(ticket_id="T2", fecha="2026-03-30", sku="SKU-X", cantidad=10.0),
+    ]
+    results = InventoryOptimizer.calculate_reorder_points(txs, {"SKU-X": 10.0})
+    assert len(results) == 1
+    assert results[0]["velocidad_diaria"] == round(20.0 / 30, 2)
