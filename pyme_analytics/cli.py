@@ -83,7 +83,8 @@ def main():
         abc = ABCAnalyzer.classify_inventory(transactions)
         top_rev = sum(i.ingresos_totales for i in abc if i.categoria_abc == "A")
         total_rev = sum(i.ingresos_totales for i in abc)
-        print(f"Ingresos Totales: ${total_rev:,.2f} MXN (Categoría A concentra el {(top_rev/total_rev)*100:.1f}%)")
+        pct_a = (top_rev / total_rev) * 100 if total_rev > 0 else 0.0
+        print(f"Ingresos Totales: ${total_rev:,.2f} MXN (Categoría A concentra el {pct_a:.1f}%)")
         print("Ejecuta 'pyme-analytics rfm', 'abc', 'basket' o 'rop' para detalles de cada módulo.")
 
 
